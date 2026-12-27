@@ -8,6 +8,14 @@ interface Props {
 
 const { title, description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Adaptance",
+  url: new URL("/", Astro.site).href,
+  logo: new URL("/adaptance-mark-512.png", Astro.site).href,
+  description,
+};
 ---
 
 <!doctype html>
@@ -20,6 +28,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <link rel="canonical" href={canonical} />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {Astro.url.pathname === "/" && (
+      <script type="application/ld+json" set:html={JSON.stringify(organization)} />
+    )}
   </head>
   <body>
     <slot />
